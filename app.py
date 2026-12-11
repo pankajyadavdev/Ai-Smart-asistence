@@ -657,7 +657,7 @@ CONTENT:
                 # --------------------------------------------
 
                 with st.spinner(
-                    "🤖 Granite 4.1:3B is thinking..."
+                    "🤖 AI is thinking..."
                 ):
 
                     answer = generate_answer(
