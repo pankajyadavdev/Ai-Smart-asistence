@@ -39,7 +39,7 @@ def search_vector_store(
 
     for i in indices[0]:
 
-        if i < len(chunks):
+        if 0 <= i < len(chunks):
 
             results.append(
                 chunks[i]
