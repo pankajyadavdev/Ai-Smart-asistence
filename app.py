@@ -11,7 +11,7 @@ from utils.pdf_loader import extract_pages_from_pdf
 from utils.chunker import split_pages_into_chunks
 from utils.embeddings import create_embeddings, create_query_embedding
 from utils.vector_store import create_vector_store, search_vector_store
-from utils.rag_pipeline import generate_answer
+from utils.rag_pipeline import generate_answer, AnswerGenerationError
 
 
 # ============================================================
@@ -660,10 +660,12 @@ CONTENT:
                     "🤖 AI is thinking..."
                 ):
 
-                    answer = generate_answer(
-                        question,
-                        context
-                    )
+                    try:
+                        answer = generate_answer(question, context)
+                    except AnswerGenerationError as exc:
+                        st.error(str(exc))
+                        st.session_state.messages.pop()
+                        st.stop()
 
                 st.markdown(answer)
 
