@@ -6,4 +6,4 @@ torchvision
 faiss-cpu
 numpy
 requests
-ollama api
+
