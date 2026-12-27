@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Uploaded PDFs
+uploaded_pdfs/
+*.pdf
+
+# Local databases / vector stores
+users.db
+users.db-shm
+users.db-wal
+chroma/
+chromadb/
+vector_db/
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,8 @@
+streamlit>=1.45
+pypdf
+sentence-transformers
+faiss-cpu
+numpy
+requests
+python-docx
+python-pptx

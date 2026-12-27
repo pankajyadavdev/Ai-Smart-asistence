@@ -1,0 +1,45 @@
+import streamlit as st
+from utils.rag_pipeline import OLLAMA_URL, MODEL_NAME
+import requests
+
+def generate_tool(prompt):
+    response = requests.post(OLLAMA_URL, json={"model": MODEL_NAME, "prompt": prompt, "stream": False}, timeout=120)
+    response.raise_for_status()
+    return response.json()["response"]
+from utils.summarizer import summarize_pdf
+
+def show_tool(page):
+    st.header(page)
+    outputs = st.session_state.setdefault("prep_outputs", {})
+    if page == "Summary":
+        if not st.session_state.chunks:
+            st.info("Add a PDF using Study material first.")
+            return
+        if st.button("Generate summary", type="primary"):
+            try:
+                with st.spinner("Summarizing..."):
+                    outputs[page] = summarize_pdf(st.session_state.chunks)
+            except Exception:
+                st.error("Summary generation failed. Check your existing Ollama configuration.")
+    else:
+        settings = {
+            "Interview Prep": ("Job role or subject", "Generate technical and HR interview questions, model answers and preparation tips."),
+            "Aptitude": ("Topic, e.g. percentages or reasoning", "Generate five practice questions with options, answers and step-by-step explanations."),
+            "PPT": ("Presentation topic and audience", "Create an eight-slide presentation outline with slide titles, concise bullets and speaker notes."),
+            "Resume": ("Skills, education, projects and target role", "Draft an ATS-friendly resume in Markdown using only the supplied facts. Do not invent achievements."),
+        }
+        label, instruction = settings[page]
+        details = st.text_area(label, key=f"prep_input_{page}")
+        if st.button("Generate", type="primary", key=f"prep_generate_{page}"):
+            if not details.strip():
+                st.warning("Enter your details first.")
+            else:
+                try:
+                    with st.spinner("Generating..."):
+                        outputs[page] = generate_tool(instruction + "\n\nUser details:\n" + details)
+                except Exception:
+                    st.error("AI generation failed. Check your existing model connection.")
+        st.caption("PPT produces an outline; Resume produces a text draft. Review AI-generated content before use.")
+    if outputs.get(page):
+        st.markdown(outputs[page])
+        st.download_button("Download text", outputs[page], file_name=page.lower().replace(" ", "_")+".md", mime="text/markdown", key=f"prep_download_{page}")

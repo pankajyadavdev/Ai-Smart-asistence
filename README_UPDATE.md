@@ -1,0 +1,1 @@
+Copy app.py, assets/style.css, utils/sidebar.py, utils/prep_tools.py and .streamlit/config.toml into your existing project. Keep your existing database and AI configuration. New tools use the uploaded Ollama configuration. Run python -m streamlit run app.py. PPT and resume generate Markdown drafts. No live model or UI test performed.

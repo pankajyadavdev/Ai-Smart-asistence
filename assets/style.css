@@ -1,0 +1,538 @@
+/* 1. Global design */
+
+:root {
+    --bg: #141514;
+    --sidebar: #1C1E1B;
+    --surface: #20221F;
+    --accent: #C5F477;
+    --text: #F0F1EB;
+    --muted: #969C90;
+    --border: #343830;
+}
+
+[data-testid="stAppViewContainer"] {
+    background: var(--bg);
+}
+
+[data-testid="stHeader"] {
+    background: var(--bg);
+}
+
+.block-container {
+    max-width: 1400px;
+    padding-top: 2.8rem;
+    padding-bottom: 1rem;
+    padding-left: 1.8rem;
+    padding-right: 1.8rem;
+}
+
+[data-testid="stVerticalBlock"] {
+    gap: 0.65rem;
+}
+
+h1, h2, h3 {
+    letter-spacing: -0.7px;
+}
+
+/* 2. Compact sidebar */
+
+[data-testid="stSidebar"] {
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+}
+
+[data-testid="stSidebarContent"] {
+    padding: 8px 12px;
+}
+
+[data-testid="stSidebar"]
+[data-testid="stVerticalBlock"] {
+    gap: 0.15rem;
+}
+
+/* 3. Prep AI branding */
+
+.prep-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px;
+    margin-bottom: 12px;
+}
+
+.prep-brand strong {
+    color: var(--text);
+    font-size: 26px;
+    letter-spacing: -1.5px;
+}
+
+.prep-brand strong span {
+    color: var(--accent);
+}
+
+.prep-brand small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.prep-logo {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    color: #141514;
+    border-radius: 9px;
+    font-size: 22px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.prep-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    font-weight: 600;
+    margin: 9px 8px 2px;
+}
+
+/* 4. Navigation buttons */
+
+[data-testid="stSidebar"] .stButton button {
+    width: 100%;
+    min-height: 36px;
+    justify-content: flex-start;
+    background: transparent;
+    color: #C4C8BE;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 6px 10px;
+    transition: all 0.15s ease;
+}
+
+[data-testid="stSidebar"] .stButton button p {
+    color: inherit;
+    font-size: 13px;
+}
+
+[data-testid="stSidebar"] .stButton button:hover {
+    background: #292D26;
+    color: var(--accent);
+}
+
+[data-testid="stSidebar"] button[kind="primary"],
+[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] {
+    background: #303B25;
+    color: var(--accent);
+    border: 1px solid #465738;
+    border-left: 3px solid var(--accent);
+}
+
+/* 5. Student profile */
+
+.prep-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 5px 5px;
+    margin-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.prep-avatar {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #303B25;
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.prep-profile strong {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.prep-profile small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* 6. Compact welcome section */
+
+.prep-hero {
+    background: transparent;
+    padding: 10px 0 16px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+}
+
+.prep-hero h1 {
+    color: var(--text);
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+.prep-hero small {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+}
+
+.prep-hero p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* 7. Dashboard statistics */
+
+[data-testid="stMetric"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 15px;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--text);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--muted);
+}
+
+/* 8. Cards and toolkit */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 10px;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] > div {
+    border-color: var(--border);
+}
+
+.prep-kicker {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+}
+
+.prep-tool-icon {
+    color: var(--accent);
+    font-size: 22px;
+}
+
+/* 9. Main buttons */
+
+.stMainBlockContainer .stButton button {
+    border-radius: 8px;
+    min-height: 36px;
+    transition: all 0.15s ease;
+}
+
+.stMainBlockContainer .stButton button:hover {
+    border-color: var(--accent);
+}
+
+.stMainBlockContainer button[kind="primary"] {
+    background: var(--accent);
+    color: #141514;
+    border: none;
+    font-weight: 600;
+}
+
+/* 10. Chat interface */
+
+[data-testid="stChatMessage"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+}
+
+/* 11. PDF upload */
+
+[data-testid="stFileUploaderDropzone"] {
+    background: var(--surface);
+    border: 1px dashed #515A49;
+    border-radius: 10px;
+}
+
+/* 12. Keyboard accessibility */
+
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* 13. Responsive layout */
+
+@media (max-width: 640px) {
+    .block-container {
+        padding-left: 0.8rem;
+        padding-right: 0.8rem;
+    }
+
+    .prep-hero h1 {
+        font-size: 24px;
+    }
+}
+/* Fix main content clipping */
+
+.block-container {
+    padding-top: 4.2rem !important;
+    padding-bottom: 1rem !important;
+}
+
+/* Fix sidebar top spacing */
+
+[data-testid="stSidebarContent"] {
+    padding-top: 12px !important;
+}
+
+/* Fix workspace label spacing */
+
+.prep-label {
+    display: block;
+    margin: 14px 8px 10px !important;
+    line-height: 1.5;
+}
+
+/* Align sidebar navigation to the left */
+
+[data-testid="stSidebar"] .stButton button {
+    justify-content: flex-start !important;
+    text-align: left !important;
+    padding: 8px 12px !important;
+    min-height: 38px;
+}
+
+[data-testid="stSidebar"] .stButton button > div {
+    justify-content: flex-start !important;
+    text-align: left !important;
+}
+
+/* Reduce unnecessary divider spacing */
+
+[data-testid="stMain"] hr {
+    margin: 10px 0 !important;
+}
+/* Compact expander content */
+
+[data-testid="stExpanderDetails"] {
+    padding: 12px !important;
+}
+/* Compact sidebar layout */
+
+[data-testid="stSidebarHeader"] {
+    padding: 8px 12px !important;
+    min-height: 40px !important;
+}
+
+[data-testid="stSidebarContent"] {
+    padding-top: 0 !important;
+}
+
+[data-testid="stSidebarUserContent"] {
+    padding-top: 8px !important;
+}
+
+/* Reduce space around branding */
+
+.prep-brand {
+    margin-top: 0 !important;
+    margin-bottom: 12px !important;
+    padding: 4px !important;
+}
+
+/* Workspace heading */
+
+.prep-label {
+    margin: 12px 8px 12px !important;
+    padding-bottom: 4px;
+    line-height: 1.5;
+}
+
+/* Compact navigation */
+
+[data-testid="stSidebar"]
+[data-testid="stVerticalBlock"] {
+    gap: 3px !important;
+}
+
+[data-testid="stSidebar"] .stButton button {
+    min-height: 36px !important;
+    padding: 5px 12px !important;
+}
+
+/* Profile section */
+
+.prep-profile {
+    margin-top: 8px !important;
+    padding: 12px 5px 10px !important;
+}
+
+[data-testid="stSidebar"] hr {
+    margin: 12px 0 !important;
+}
+/* ========================================
+   RESPONSIVE AND DYNAMIC LAYOUT
+======================================== */
+
+/* Flexible main content */
+
+.block-container {
+    width: 100%;
+    max-width: 1600px;
+    padding-left: clamp(12px, 2vw, 32px);
+    padding-right: clamp(12px, 2vw, 32px);
+    box-sizing: border-box;
+}
+
+/* Prevent content overflow */
+
+[data-testid="stColumn"] {
+    min-width: 0;
+}
+
+[data-testid="stMarkdownContainer"] {
+    overflow-wrap: anywhere;
+}
+
+img, video, canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Responsive typography */
+
+h1 {
+    font-size: clamp(24px, 2.5vw, 36px) !important;
+}
+
+h2 {
+    font-size: clamp(20px, 2vw, 28px) !important;
+}
+
+h3 {
+    font-size: clamp(16px, 1.5vw, 22px) !important;
+}
+
+/* Flexible buttons */
+
+.stButton button,
+.stDownloadButton button {
+    max-width: 100%;
+    white-space: normal;
+}
+
+/* Responsive input fields */
+
+[data-testid="stTextInput"],
+[data-testid="stTextArea"],
+[data-testid="stSelectbox"],
+[data-testid="stFileUploader"] {
+    width: 100%;
+    min-width: 0;
+}
+
+/* ========================================
+   TABLET LAYOUT
+======================================== */
+
+@media screen and (max-width: 1024px) {
+
+    .block-container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 10px;
+    }
+
+    .prep-hero {
+        padding: 10px 0;
+    }
+}
+
+/* ========================================
+   MOBILE LAYOUT
+======================================== */
+
+@media screen and (max-width: 768px) {
+
+    .block-container {
+        padding-top: 4rem !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    [data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    [data-testid="stHorizontalBlock"]
+    > [data-testid="stColumn"] {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 10px 12px;
+    }
+
+    .prep-hero h1 {
+        font-size: 24px !important;
+    }
+
+    [data-testid="stExpanderDetails"] {
+        padding: 10px !important;
+    }
+
+    [data-testid="stChatMessage"] {
+        padding: 8px;
+    }
+
+    .prep-brand strong {
+        font-size: 23px;
+    }
+}
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media screen and (max-width: 480px) {
+
+    .block-container {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    h1 {
+        font-size: 22px !important;
+    }
+
+    h2 {
+        font-size: 19px !important;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-size: 22px !important;
+    }
+}
