@@ -5,9 +5,10 @@ import requests
 # CONFIG
 # ============================================================
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
+import streamlit as st
+OLLAMA_URL = "https://ollama.com/api/generate"
+MODEL_NAME = "gemma4:cloud"
 
-MODEL_NAME = "llama3.2:3b"
 
 TIMEOUT = 600
 
@@ -31,7 +32,7 @@ def check_ollama():
     try:
 
         response = requests.get(
-            "http://localhost:11434/api/tags",
+            "https://ollama.com/api/tags",
             timeout=10,
         )
 
@@ -79,6 +80,7 @@ def ask_ollama(
 
     response = requests.post(
         OLLAMA_URL,
+        headers={"authorization":" Bearer "+st.secrets["OLLAMA_API_KEY"]},
         json={
             "model": MODEL_NAME,
             "prompt": prompt,
