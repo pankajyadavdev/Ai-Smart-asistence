@@ -34,7 +34,7 @@ ANSWER:
 
     response = requests.post(
         OLLAMA_URL,
-        headers={"authorization":"Bearer" +st.secrets["OLLAMA_API_KEY"]},
+        headers={"authorization":" Bearer "+st.secrets["OLLAMA_API_KEY"]},
         json=data,
         timeout=120
     )
